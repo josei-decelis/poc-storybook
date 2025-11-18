@@ -1,0 +1,22 @@
+<p>listas works!</p>
+<label for="filtro">Filtro: </label>
+<input
+  #filtroInput
+  type="text"
+  name="filtro"
+  [value]="filtro()"
+  (input)="actualizarFiltro(filtroInput.value)"
+/>
+<ul>
+    @if (usuarios().length>0) {
+    @for (usuario of usuariosFiltrados(); track $index) {
+    <li>{{usuario.nombre}} {{usuario.edad}}</li>
+    }
+    }@else {
+    <p>No hay usuarios registrados</p>
+    }
+</ul>
+<hr>
+<button (click)="limpiarLista()">Limpiar lista</button>
+
+<p>valor filtro: {{filtro()}}</p>
