@@ -1,4 +1,59 @@
-<label for="texto">Ingresa texto:</label>
-<br>
-<input type="text" name="texto" id="texto">
+<h2>Form movies</h2>
+<form [formGroup]="movieForm" (ngSubmit)="submit()">
+  <!-- NAME -->
+  <fieldset>
+    <label for="movie-name">Movie name: </label>
+    <input id="movie-name" formControlName="name">
+    @if(movieForm.controls.name.invalid && movieForm.controls.name.touched){
+      <div class="error">
+        Nombre obligatorio
+      </div>
+    }
+  </fieldset>
+  <!-- DURATION -->
+  <fieldset>
+    <label for="movie-duration">Movie duration: </label>
+    <input id="movie-duration" formControlName="duration">
+  </fieldset>
 
+  <!-- DIRECTOR (FORM GROUP ANIDADO) -->
+  <fieldset formGroupName="director">
+    <label for="firstName">Director first name: </label>
+    <input id="firstName" formControlName="firstName">
+
+    <label for="lastName">Director last name: </label>
+    <input id="lastName" formControlName="lastName">
+  </fieldset>
+
+  <!-- ACTORS (FORM ARRAY) -->
+  <div formArrayName="actors">
+
+    <h3>Actors:</h3>
+    <button type="button" [disabled]="movieForm.controls.name.invalid" (click)="addActor()">+ Add Actor</button>
+
+    <!-- Bucle de FormArray con Angular moderno -->
+    @for (actor of actors.controls; let i = $index; track i) {
+
+      <fieldset [formGroupName]="i" style="margin-top: 1rem">
+
+        <label>Full name:</label>
+        <input formControlName="fullName">
+
+        <label>Age:</label>
+        <input formControlName="age">
+
+        <label>Role:</label>
+        <input formControlName="role">
+
+        <button type="button" (click)="actors.removeAt(i)">
+          Remove
+        </button>
+
+      </fieldset>
+
+    }
+
+  </div>
+
+  <button type="submit">Create Movie</button>
+</form>
